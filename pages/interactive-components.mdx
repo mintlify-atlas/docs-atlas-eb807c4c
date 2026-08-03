@@ -1,16 +1,20 @@
 ---
-title: "Interactive Components in Welcome, Mortals Explained"
+title: "Interactive Components in the Welcome, Mortals Theme"
 sidebarTitle: "Components"
-description: "Reference for the four JavaScript components that power Welcome, Mortals: CustomCursor, Layout, SpiderScare, and SpookHost — what each does and how to work with them."
+description: "What the four pre-built components in Welcome, Mortals do, how they are loaded by every HTML page, and how to adjust their behavior safely."
 ---
 
 Welcome, Mortals separates its interactive behavior into four JavaScript components stored in the `components/` folder. Every HTML page in the theme loads all four components via the same `<link rel="modulepreload">` and `<script type="module">` pattern in the `<head>`, so the themed cursor, shared navigation, surprise spider, and horror-host presenter are active on every page without any per-page configuration. Understanding what each component does — and what to leave alone — makes customization significantly safer.
+
+<Note>
+The files in `components/` are pre-compiled bundles. They are not source modules that you import or configure in your own code. You do not call their functions directly, pass props to them, or install any packages. They run automatically when any page loads.
+</Note>
 
 ---
 
 ## How Components Are Loaded
 
-Every HTML page in the theme uses the same head structure. The `<script type="module">` tag loads `assets/main.js`, which bootstraps the entire React application. The `<link rel="modulepreload">` tags tell the browser to fetch the component files early so they are ready when `main.js` requests them. The application mounts into the single `<div id="root"></div>` in the page body.
+Every HTML page in the theme uses the same head structure. The `<script type="module">` tag loads `assets/main.js`, which bootstraps the entire application. The `<link rel="modulepreload">` tags tell the browser to fetch the component files early so they are ready when `main.js` requests them. The application mounts into the single `<div id="root"></div>` in the page body.
 
 ```html
 <head>
@@ -33,7 +37,7 @@ Every HTML page in the theme uses the same head structure. The `<script type="mo
 ```
 
 <Note>
-`assets/main.js` is the entry script. It is the only `<script>` tag in the document body section. All four components and the shared assets are resolved through it. The `<div id="root"></div>` is the single mount point where the entire application renders — do not add other elements to `<body>` or remove this div.
+`assets/main.js` is the only entry script. All four components and the shared assets are resolved through it automatically. The `<div id="root"></div>` is the single mount point where the entire application renders — do not add other elements to `<body>` or remove this div.
 </Note>
 
 ---
@@ -44,38 +48,28 @@ Every HTML page in the theme uses the same head structure. The `<script type="mo
 
 ### What It Does
 
-`CustomCursor.js` replaces the browser's default mouse pointer with a custom SVG cursor styled to match the theme's spooky aesthetic. The cursor is rendered as a small ghost-like shape using the Parchment (`#F4F1E8`) palette color, and it uses spring physics via the Framer Motion library to give the pointer a subtle, slightly floaty follow behavior as it tracks mouse movement.
+`CustomCursor.js` replaces the browser's default mouse pointer with a custom cursor styled to match the theme's spooky aesthetic. The cursor is a small ghost-like SVG shape rendered in the Parchment (`#F4F1E8`) palette color, and it has a subtle floaty follow behavior as it tracks mouse movement.
 
 The cursor has two visual states that switch automatically based on what the pointer is hovering over:
 
-- **Default state** — small eyes and a slight smile, resting expression
-- **Hover state** — wider eyes and an open mouth, activated when hovering over any `<a>` or `<button>` element (or elements nested inside them)
+- **Default state** — a resting expression, small eyes and a slight smile
+- **Hover state** — wider eyes and an open mouth, activated when hovering over any link or button
 
-The cursor tracks `mousemove` events for position and `mouseover` events to detect interactive targets.
+The cursor activates on desktop and pointer devices. It does not apply on touchscreens where no cursor exists.
 
 ### How It Is Loaded
 
-`CustomCursor.js` is preloaded via `<link rel="modulepreload">` and bundled into the application through `assets/main.js`. It requires no per-page configuration.
+`CustomCursor.js` is preloaded via `<link rel="modulepreload">` in every HTML file's `<head>` and is activated automatically through `assets/main.js`. No per-page configuration is needed.
 
-### Customizing the Cursor Appearance
+### Adjusting the Cursor Appearance
 
-Cursor visual styling is controlled in `assets/main.css`. The SVG shape itself is defined inside the component file using inline SVG, so color changes to the cursor shape should be made by editing the `fill` values in `CustomCursor.js`.
-
-The spring animation parameters — damping, stiffness, and mass — are defined directly in the component:
-
-```js
-const s = { damping: 25, stiffness: 300, mass: 0.5 };
-```
-
-Increasing `stiffness` makes the cursor follow the pointer more tightly. Decreasing `damping` adds more bounce. Change these values carefully — part of the theme's personality comes from the slightly loose, eerie cursor movement.
+Cursor-related visual styling can be adjusted in `assets/main.css`. This is the recommended place to make appearance changes — for example, sizing, opacity, or z-index rules that affect how the cursor overlays page content.
 
 ### Accessibility Note
 
 <Warning>
-`CustomCursor.js` checks `window.matchMedia("(prefers-reduced-motion: reduce)")` before rendering. If the visitor has reduced-motion preferences enabled in their operating system or browser, the component returns `null` and the cursor is not rendered. The browser's default cursor remains active in those cases. Do not remove this check when editing the component — it is the primary accessibility accommodation for motion-sensitive users.
+`CustomCursor.js` checks the visitor's reduced-motion preference before rendering. If the visitor has enabled reduced-motion in their operating system or browser settings, the custom cursor is not rendered and the browser's default pointer remains active. Do not remove or edit this behavior.
 </Warning>
-
-Test the cursor behavior on both desktop and touch devices. The custom cursor is a mouse/pointer interaction and does not apply on touchscreens, where no cursor exists.
 
 </Accordion>
 
@@ -83,27 +77,29 @@ Test the cursor behavior on both desktop and touch devices. The custom cursor is
 
 ### What It Does
 
-`Layout.js` provides the shared page structure that wraps every page's content: the themed header, site-wide navigation, and any persistent framing elements that should appear consistently across the entire portfolio. Because `Layout.js` is loaded once via the module system and applied through the React render tree, navigation and structural markup do not need to be duplicated inside each of the eleven HTML files. Every page file contains only the minimal `<div id="root"></div>` mount point, and `Layout.js` handles the rest.
+`Layout.js` provides the shared page structure that wraps every page's content: the themed header, site-wide navigation, and any persistent framing elements that should appear consistently across the entire portfolio. Because `Layout.js` is loaded once through the module system, navigation and structural markup do not need to be duplicated inside each of the eleven HTML files. Every page file contains only the minimal `<div id="root"></div>` mount point, and `Layout.js` handles the rest.
 
 ### Why It Matters
 
-In a traditional static HTML site, updating shared navigation means editing every file individually. In Welcome, Mortals, you edit `Layout.js` once and the change is reflected across all eleven pages. This is the primary reason the HTML files are so minimal — almost all visible page structure comes from the component layer, not from the HTML files themselves.
+In a traditional static HTML site, updating shared navigation means editing every file individually. In Welcome, Mortals, navigation is controlled by `Layout.js`, so a single edit is reflected across all eleven pages. This is the primary reason the HTML files are so minimal — almost all visible page structure comes from the component layer, not from the HTML files themselves.
 
-### How Pages Reference It
+### How It Is Loaded
 
-Pages do not reference `Layout.js` directly in their HTML. Instead, `Layout.js` is imported and composed inside the application's render tree through `assets/main.js` and `assets/index.js`. The modulepreload tag in every HTML file's head ensures the browser has `Layout.js` ready before the application starts rendering.
+`Layout.js` is preloaded in every HTML file's `<head>`:
 
 ```html
 <link rel="modulepreload" crossorigin href="./components/Layout.js">
 ```
 
+It is composed into the application through `assets/main.js` and `assets/index.js`. Pages do not reference it directly.
+
 ### Editing Notes
 
 <Warning>
-Because `Layout.js` includes the React DOM reconciler and a large portion of the application's shared runtime, editing it requires understanding the component structure. Modifying navigation links, header text, or structural wrappers is straightforward. Removing or restructuring large sections of the file without understanding what they do can break the entire application on every page simultaneously.
+`Layout.js` controls the navigation and shared structure for all eleven pages simultaneously. Removing or restructuring large sections without understanding what they do can break every page at once. Limit edits to visible content: navigation link text, `href` values, and header copy. Keep relative paths consistent — GitHub Pages paths are case-sensitive and the theme uses relative links so it works at any repository URL.
 </Warning>
 
-To update navigation links, search the file for the visible link text or `href` values you want to change. Keep relative paths consistent — GitHub Pages paths are case-sensitive and the theme uses relative links so it works at any repository URL.
+To update navigation links, search the file for the visible link text or `href` values you want to change. For example, internal links use paths like `./about.html` and `./projects.html`.
 
 </Accordion>
 
@@ -113,48 +109,36 @@ To update navigation links, search the file for the visible link text or `href` 
 
 `SpiderScare.js` controls the spider that drops suddenly into view from the top of the screen. The spider is a decorative SVG element drawn using the theme's Haunted Purple (`#2A1B3D`), Parchment (`#F4F1E8`), and Lawn Green (`#7CFC00`) colors — Lawn Green specifically colors the spider's glowing eyes. It hangs on a thin thread and drops from a random horizontal position across the top of the viewport.
 
-The spider is triggered by the `SpookHost` context: after a visitor has clicked anywhere on the page four times, the spider drops in. Its entry and exit are animated with spring physics for a bouncy, dramatic arrival. Once the trigger condition is met, the spider appears for approximately three seconds before retreating back upward.
+After a visitor has clicked on the page a set number of times, the spider drops in, stays briefly, and then retreats back upward. The horizontal drop position is randomized each time so it lands somewhere in the middle portion of the screen.
 
-The drop animation is defined in the component:
+### How It Is Loaded
 
-```js
-initial={{ y: -200 }}
-animate={{ y: 100 }}
-exit={{ y: -200, opacity: 0 }}
-transition={{
-  y: { type: "spring", damping: 12, stiffness: 100 },
-  exit: { duration: 0.5 }
-}}
+`SpiderScare.js` is preloaded in every HTML file's `<head>`:
+
+```html
+<link rel="modulepreload" crossorigin href="./components/SpiderScare.js">
 ```
 
-The horizontal position is randomized each time the spider drops, calculated as `30 + Math.random() * 40` percent of the viewport width, so it always lands somewhere in the middle third of the screen.
+It is activated automatically when the click threshold is reached. No per-page setup is required.
 
 ### Accessibility Notes
 
 <Warning>
-The spider is intentionally a surprise interaction. Before publishing a customized version of the theme, verify that it meets the following accessibility requirements:
+The spider is intentionally a surprise interaction. Before publishing, verify that it meets the following accessibility requirements:
 
-- **Does not block navigation** — the spider uses `pointer-events-none` so it cannot be clicked and does not intercept any user interactions
-- **Does not trap focus** — the spider SVG is purely visual and never receives keyboard focus
+- **Does not block navigation** — the spider is purely visual and cannot be clicked or interacted with
+- **Does not trap focus** — the spider SVG never receives keyboard focus
 - **Does not flash rapidly** — the animation is a single smooth drop and exit, not a strobing or flashing effect
-- **Respects reduced-motion preferences** — `SpiderScare.js` checks `window.matchMedia("(prefers-reduced-motion: reduce)")` and returns `null` if the visitor has enabled that preference, identical to the CustomCursor behavior
+- **Respects reduced-motion preferences** — `SpiderScare.js` checks the visitor's reduced-motion setting and skips the animation if it is enabled
 </Warning>
 
 <Note>
-Do not remove the `pointer-events-none` class or add click handlers to the spider element. Its role is decorative — it should startle visitors briefly, not obstruct their path through the site.
+Do not add click handlers to the spider element or make it interactive. Its role is decorative — it should startle visitors briefly, not obstruct their path through the site.
 </Note>
 
 ### Editing Notes
 
-If you want to adjust how quickly the spider triggers, the relevant value is the click threshold in `SpookHost.js`:
-
-```js
-t >= 4 && !i && (a(!0), p(!0), setTimeout(() => a(!1), 3000))
-```
-
-This means the spider appears after 4 clicks. Changing `4` to a higher number makes the trigger less frequent. The `3000` value is the display duration in milliseconds before the spider retreats.
-
-Do not remove `SpiderScare.js` without also removing its trigger logic from `SpookHost.js`. The two components communicate through shared context — removing one without adjusting the other can leave unused state logic in the application.
+The spider's click trigger threshold and display duration are controlled in `SpookHost.js`, not in `SpiderScare.js` itself. Adjust those values in `SpookHost.js` if you want the spider to appear more or less frequently, or to stay visible for a longer or shorter time. See the SpookHost section below for details.
 
 </Accordion>
 
@@ -162,39 +146,31 @@ Do not remove `SpiderScare.js` without also removing its trigger logic from `Spo
 
 ### What It Does
 
-`SpookHost.js` is the context provider that powers the theatrical horror-host experience and coordinates shared state across the other components. It tracks several pieces of application-wide state and makes them available to any component that needs them:
+`SpookHost.js` is the coordinator that powers the theatrical horror-host experience and manages shared behavior across the other components. It tracks how many times a visitor has clicked on the page and fires the spider drop when that count reaches the trigger threshold. It also manages an optional audio toggle that persists across page navigations.
 
-| State | Purpose |
-|---|---|
-| `audioEnabled` | Whether the optional audio interaction is active (persisted in `localStorage`) |
-| `triggerSpider` | Boolean that fires when the spider drop should begin |
-| `registerClick` | Click counter — increments on every page click and fires the spider at 4 clicks |
-| `playCreak` | Callback for a creaking sound effect (fires when audio is enabled) |
-
-The component wraps the entire page in a `<div>` that listens for click events via `onClick={registerClick}`. This is why clicking anywhere on the page — not just on specific elements — counts toward the spider trigger.
+The component wraps the entire page content and listens for click events anywhere on the page — this is why clicking anywhere (not just on specific buttons) counts toward the spider trigger.
 
 ### The Theatrical Tone
 
-SpookHost is the architectural heart of the theme's interactive personality. It is named after the classic horror-host tradition: a theatrical presenter who introduces horror content with dramatic flair. In the theme, the "SpookHost" is the unseen presence that notices when visitors have been on the page long enough, then sends the spider to greet them.
+SpookHost is named after the classic horror-host tradition: a theatrical presenter who introduces horror content with dramatic flair. In the theme, the SpookHost is the unseen presence that notices when visitors have been active on the page, then sends the spider to greet them.
 
-The audio toggle state is persisted across page navigations using `localStorage` under the key `"spook-audio"`, so a visitor who enables audio on one page will still have it enabled when they navigate to another.
+### How It Is Loaded
 
-### How Other Components Use It
+`SpookHost.js` is preloaded in every HTML file's `<head>`:
 
-`SpookHost.js` exports two values:
-
-- `S` (the `SpookProvider` component) — wraps the application at the root level
-- `u` (the `useSpook` hook) — consumed by `SpiderScare.js` and `CustomCursor.js` to read shared state
-
-Any component that wants to respond to the horror-host state calls `useSpook()` to access the context. Both `SpiderScare.js` and `Layout.js` import directly from `SpookHost.js`:
-
-```js
-import { u as useSpook } from "./SpookHost.js";
+```html
+<link rel="modulepreload" crossorigin href="./components/SpookHost.js">
 ```
 
+It is composed at the application root level through `assets/main.js` so that all other components have access to the shared state it manages.
+
+### Editing Notes
+
 <Note>
-`SpookHost.js` is the foundation that the other three components depend on. It should be edited last and with the most care. Changes to the click threshold, the spider trigger logic, or the audio state management will affect the behavior of every interactive element in the theme.
+`SpookHost.js` is the foundation that the other three components depend on. It should be edited last and with the most care. The spider click threshold and display duration are the values most likely to be worth adjusting — these control how often visitors see the spider and how long it remains on screen. Search the file for the click-count value and the timeout duration to find and adjust these settings.
 </Note>
+
+If you want to disable the spider entirely, you can remove the spider trigger logic from `SpookHost.js` and the `SpiderScare.js` preload tag from every HTML file. Remove both together — leaving one without the other can cause the remaining component to behave unexpectedly.
 
 </Accordion>
 
@@ -206,16 +182,16 @@ The four components work as a connected system rather than independent parts.
 
 <CardGroup cols={2}>
   <Card title="SpookHost.js" icon="network-wired">
-    Root context provider. Tracks click count, spider trigger state, and audio preferences. All other components depend on it.
+    Root coordinator. Tracks click count, spider trigger state, and audio preferences. All other components depend on it.
   </Card>
   <Card title="Layout.js" icon="table-layout">
-    Shared page framing and navigation. Imports from SpookHost and index.js. Controls what every page looks and feels like structurally.
+    Shared page framing and navigation. Controls what every page looks and feels like structurally.
   </Card>
   <Card title="SpiderScare.js" icon="spider">
-    Reads `triggerSpider` from SpookHost context. Renders the animated drop spider when the click threshold is reached.
+    Renders the animated drop spider when the click threshold set in SpookHost is reached.
   </Card>
   <Card title="CustomCursor.js" icon="arrow-pointer">
-    Replaces the browser cursor with a themed SVG ghost. Reads `isStatic` from shared context to handle server-side rendering safely.
+    Replaces the browser cursor with a themed SVG ghost pointer on desktop and pointer devices.
   </Card>
 </CardGroup>
 
@@ -225,39 +201,24 @@ The four components work as a connected system rather than independent parts.
 
 <Tabs>
   <Tab title="Cursor">
-    To change the cursor's **color**, edit the `fill` attribute values inside the SVG in `CustomCursor.js`. The default fill is `#F4F1E8` (Parchment).
+    The cursor's visual appearance is styled through `assets/main.css`. This is the recommended file to adjust sizing, opacity, or z-index rules that affect how the cursor overlays page content.
 
-    To change the cursor's **physics**, adjust the spring config:
-
-    ```js
-    const s = { damping: 25, stiffness: 300, mass: 0.5 };
-    ```
-
-    To change the **hover trigger targets**, edit the `mouseover` listener in `CustomCursor.js`. Currently it activates on `<a>`, `<button>`, and elements nested inside them.
+    The cursor activates on desktop pointer devices automatically. It does not require any per-page configuration. If you want to disable the custom cursor entirely, remove the `CustomCursor.js` preload tag from every HTML file's `<head>`.
   </Tab>
   <Tab title="Navigation">
-    To update **navigation links**, edit `Layout.js`. All internal links use relative paths (`./about.html`, `./projects.html`, etc.).
+    To update **navigation links**, edit `Layout.js`. All internal links use relative paths such as `./about.html` and `./projects.html`.
 
     To change the **page title** shown in the browser tab, edit the `<title>` tag inside each individual HTML file's `<head>`.
   </Tab>
   <Tab title="Spider">
-    To change **how many clicks** trigger the spider, edit the threshold in `SpookHost.js` (default: `4`).
+    To change **how many clicks** trigger the spider or **how long it stays visible**, edit the corresponding values in `SpookHost.js`. The click threshold and the display duration timeout are the two values to look for.
 
-    To change **how long the spider stays**, edit the `setTimeout` duration in `SpookHost.js` (default: `3000` ms).
-
-    To change the **drop animation**, edit the Framer Motion transition values in `SpiderScare.js`.
+    To disable the spider entirely, remove the spider trigger logic from `SpookHost.js` and remove the `SpiderScare.js` preload tag from every HTML file.
   </Tab>
-  <Tab title="Audio">
-    The audio toggle state is stored in `localStorage` under the key `"spook-audio"`. 
+  <Tab title="Styling">
+    All visual styling for the theme — including layout, colors, typography, cursor rules, and decorative effects — is controlled through `assets/main.css`. This is the primary file to edit when adjusting the theme's appearance.
 
-    The `playCreak` callback currently logs to the console when audio is enabled. To wire up a real sound file, replace the `console.log` call inside `SpookHost.js` with an `Audio` object:
-
-    ```js
-    const audio = new Audio('./assets/creak.mp3');
-    audio.play();
-    ```
-
-    Store any audio files in the `assets/` folder and update the path accordingly.
+    The theme's color palette values to search for are: Haunted Purple `#2A1B3D`, Pumpkin Orange `#FF7518`, Parchment `#F4F1E8`, Lawn Green `#7CFC00`, and White `#FFFFFF`. Use targeted edits rather than rewriting the entire stylesheet so that spacing and layout behavior remain stable.
   </Tab>
 </Tabs>
 
@@ -269,12 +230,12 @@ The `assets/` folder contains the scripts and stylesheet that the component laye
 
 | File | Role |
 |---|---|
-| `assets/main.js` | Entry script — bootstraps the React app and mounts it into `<div id="root">` |
+| `assets/main.js` | Entry script — bootstraps the application and mounts it into `<div id="root">` |
 | `assets/main.css` | Main stylesheet — layout, colors, typography, cursor rules, and all visual effects |
-| `assets/index.js` | Shared supporting script, includes the AnimatePresence wrapper used by SpiderScare |
-| `assets/jsx-runtime.js` | JSX runtime — provides `jsx`, `jsxs`, and React context used across all components |
-| `assets/proxy.js` | Shared supporting script — provides Framer Motion utilities used by CustomCursor and SpiderScare |
+| `assets/index.js` | Shared supporting script |
+| `assets/jsx-runtime.js` | Shared supporting script |
+| `assets/proxy.js` | Shared supporting script |
 
 <Warning>
-Do not rename or relocate any file in `assets/` or `components/`. The component files reference each other using relative paths like `"../assets/jsx-runtime.js"` and `"./SpookHost.js"`. Changing a filename or folder name without updating every import that references it will silently break the components that depend on it.
+Do not rename or relocate any file in `assets/` or `components/`. The component files reference each other using relative paths. Changing a filename or folder name without updating every reference to it will silently break the components that depend on it.
 </Warning>

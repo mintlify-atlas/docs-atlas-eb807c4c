@@ -4,40 +4,16 @@ sidebarTitle: "Navigation & Links"
 description: "How to update navigation items, internal page links, and external profile links in Welcome, Mortals — including case-sensitivity rules for GitHub Pages."
 ---
 
-Navigation in Welcome, Mortals is handled by the `components/Layout.js` component, which wraps every page and renders the shared header, the slide-out nav menu, the audio toggle, and the animated decorative elements. Because Layout.js is shared across the whole site, any change to the navigation items takes effect everywhere at once — you only need to edit in one place.
+Navigation in Welcome, Mortals is handled by the `components/Layout.js` component, which wraps every page and renders the shared header, the slide-out nav menu, the audio toggle, and the animated decorative elements. The component is pre-compiled — you do not need to edit it to customize the text content of your portfolio. Focus your edits on the HTML pages themselves.
 
-## How navigation is structured
+## How navigation works
 
-The navigation menu is defined as an array of objects inside `Layout.js`. Each object has a `path` and a `label`:
+The nav renders as a slide-out panel that appears when a visitor clicks the hamburger button in the fixed header. Clicking a nav link plays the creak sound if audio is enabled. The navigation links point to the HTML files at the repository root using relative paths, so the standard pages — `about.html`, `projects.html`, `skills.html`, and the rest — are linked automatically.
 
-```js
-const o = [
-  { path: "/",             label: "Home" },
-  { path: "/about",        label: "About" },
-  { path: "/projects",     label: "Projects" },
-  { path: "/skills",       label: "Skills" },
-  { path: "/work",         label: "Work" },
-  { path: "/case-studies", label: "Case Studies" },
-  { path: "/blog",         label: "Blog" },
-  { path: "/testimonials", label: "Testimonials" },
-  { path: "/contact",      label: "Contact" },
-];
-```
-
-The nav renders as a slide-out panel that appears when a visitor clicks the hamburger button in the fixed header. Clicking a nav link also plays the creak sound if audio is enabled.
-
-## Adding or removing nav items
-
-To add a new nav item, add a new object to the array in `Layout.js`:
-
-```js
-{ path: "/speaking", label: "Speaking" },
-```
-
-To remove a nav item, delete its object from the array. The menu will reflow automatically.
+For most customization work, you do not need to touch the navigation at all. Update the content inside each HTML page and the nav will direct visitors there correctly. If you need to make structural changes to the navigation itself (adding or removing pages), that requires editing `Layout.js` directly, which is an advanced change beyond the scope of this guide.
 
 <Warning>
-After editing the nav array, make sure the corresponding HTML file exists at the repository root with a filename that matches the path exactly. A nav item pointing to a file that does not exist will produce a broken link.
+After any edits that affect page filenames, make sure every navigation link and every in-page `href` points to a file that actually exists at the repository root with a name that matches exactly — including capitalization. A link to a file that does not exist produces a 404 on the live site.
 </Warning>
 
 ## Case sensitivity on GitHub Pages
@@ -113,7 +89,7 @@ Replace every placeholder URL with your real profile link before publishing. An 
 
 Test every navigation link after editing the theme, including:
 
-- All links in the Layout.js nav array
+- All navigation links in the slide-out menu
 - Any in-page links within portfolio content (project links, article links)
 - The résumé download link
 - External profile links (GitHub, LinkedIn)

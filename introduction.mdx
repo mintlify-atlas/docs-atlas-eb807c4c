@@ -1,7 +1,7 @@
 ---
-title: "Welcome, Mortals: Haunted-House Portfolio Theme for GitHub Pages"
+title: "Welcome, Mortals: Haunted Portfolio Theme Overview"
 sidebarTitle: "Introduction"
-description: "Welcome, Mortals is a static GitHub Pages portfolio theme with a haunted-house aesthetic, pumpkin-orange accents, custom cursors, and a surprise spider-scare interaction."
+description: "Welcome, Mortals is a static GitHub Pages portfolio theme — haunted-house aesthetic, orange accents, ghost cursor, and a spider-scare surprise built in."
 ---
 
 **Welcome, Mortals** is a static portfolio theme built for GitHub Pages by Alysha Pursley. It turns a standard professional portfolio into a theatrical haunted attraction — complete with a deep-purple backdrop, Halloween-orange headings, parchment content surfaces, lime accents, a custom ghost cursor, and a spider that drops from the top of the screen when you least expect it. The content structure stays entirely practical: visitors can still navigate to an introduction, biography, project portfolio, skills list, articles, writing archive, case studies, testimonials, work history, and contact page. The spookiness is the wrapper, not a replacement for the substance inside.
@@ -19,7 +19,7 @@ https://apursley2012.github.io/welcome-mortals-github-pages-theme/
 The source repository is available at:
 
 ```
-https://github.com/apursley2012/welcome-mortals
+https://github.com/apursley2012/welcome-mortals-github-pages-theme
 ```
 
 ## Who It Is For
@@ -80,7 +80,7 @@ The theme ships with eleven HTML pages, each a separate entry file. Every page s
 The four JavaScript files in `components/` are what distinguish Welcome, Mortals from a plain HTML template. They layer the haunted-house personality on top of the content structure without touching the written content itself.
 
 <Accordion title="CustomCursor.js — Themed Ghost Cursor">
-  `CustomCursor.js` replaces the standard browser pointer with a spring-animated SVG ghost that follows the mouse cursor around the page. The ghost has two states: a neutral resting expression, and an excited expression with open eyes and an open mouth that activates when the pointer hovers over a link or button. The cursor uses `framer-motion` spring physics for smooth, slightly bouncy movement.
+  `CustomCursor.js` replaces the standard browser pointer with a spring-animated SVG ghost that follows the mouse cursor around the page. The ghost has two states: a neutral resting expression, and an excited expression with open eyes and an open mouth that activates when the pointer hovers over a link or button. The spring animation is pre-bundled inside `assets/proxy.js` — no separate installation is required.
 
   The component respects the operating system's `prefers-reduced-motion` setting. If reduced motion is enabled, the custom cursor is suppressed entirely and the default system cursor is used.
 </Accordion>

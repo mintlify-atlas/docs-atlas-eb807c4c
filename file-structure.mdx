@@ -1,5 +1,5 @@
 ---
-title: "File and Folder Structure of Welcome, Mortals"
+title: "Welcome, Mortals: Complete File and Folder Reference"
 sidebarTitle: "File Structure"
 description: "A complete reference for every file and folder in the Welcome, Mortals theme — what each does and how they connect to produce the live portfolio."
 ---
@@ -121,7 +121,7 @@ The `assets/` folder contains the shared stylesheet and the JavaScript modules t
 | `main.js`          | Application entry point — mounts the React app and imports all components         |
 | `index.js`         | Shared supporting script, used internally by the component system                 |
 | `jsx-runtime.js`   | JSX transform runtime required by the React component files                       |
-| `proxy.js`         | Shared supporting script providing Framer Motion and other shared utilities        |
+| `proxy.js`         | Shared supporting script providing animation utilities used by the components      |
 
 ### `assets/main.css` in detail
 
@@ -152,7 +152,7 @@ The `components/` folder holds the four JavaScript files that provide the haunte
 
 `SpiderScare.js` listens to the context provided by `SpookHost.js`. When the trigger fires, it animates an SVG spider down a thread from the top of the viewport using spring physics, holds position briefly, then retreats and exits. The horizontal drop position is randomized on each trigger.
 
-`CustomCursor.js` runs independently of the spider system. It tracks the mouse position using motion values, applies spring damping for smooth movement, and switches the ghost SVG between a neutral face and an excited face depending on whether the pointer is over an interactive element.
+`CustomCursor.js` runs independently of the spider system. It tracks the mouse position and applies spring physics for smooth movement, switching the ghost SVG between a neutral resting face and an excited face depending on whether the pointer is over an interactive element.
 
 `Layout.js` is the structural component every page renders. It mounts `CustomCursor` and `SpiderScare` as persistent overlays, renders the navigation links, and provides the content wrapper. Because layout logic is centralized here, navigation changes propagate to all pages automatically.
 

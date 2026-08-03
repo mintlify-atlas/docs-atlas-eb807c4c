@@ -1,7 +1,7 @@
 ---
 title: "Personalizing Your Welcome, Mortals Portfolio"
 sidebarTitle: "Personal Branding"
-description: "How to replace the default name, headline, biography, and contact details in Welcome, Mortals with your own identity while preserving the theme's haunted aesthetic."
+description: "Replace the default name, headline, biography, and contact details in Welcome, Mortals with your own identity while keeping the haunted aesthetic intact."
 ---
 
 Welcome, Mortals ships with placeholder content so you can see the theme at its full theatrical best before you start editing. Personalizing the portfolio is a matter of working through a small set of files in a deliberate order — starting with `index.html` and finishing with `contact.html` — so that each page reflects the same voice, identity, and professional story from the moment a visitor arrives.
@@ -20,25 +20,9 @@ Look for the section that renders the hero area — the large opening block visi
 Keep the headline punchy and on-theme. The theme's visual language leans into theatrical horror hosting — "Full-Stack Developer by day, CSS conjurer by night" works better here than a plain, corporate-style title.
 </Tip>
 
-## Updating the SpookHost presentation element
+## The SpookHost presentation element
 
-The `components/SpookHost.js` component powers the audio and interactive atmosphere of the site. It manages the `spook-audio` preference (stored in `localStorage`), the creaking sound cue tied to navigation, and the click counter that triggers the spider-scare interaction after four clicks. SpookHost wraps the entire page tree, so its context is available everywhere.
-
-You do not need to rewrite SpookHost to personalize the theme. The component is designed so that the written portfolio content — your name, bio, copy — lives in the HTML pages and the page-specific components, while SpookHost handles only the ambient behavior. Your job is to make sure the text content you add elsewhere fits the tone SpookHost sets: theatrical, playful, a little eerie, never clinical.
-
-If you want to adjust the audio trigger behavior or spider timing, those values live inside `SpookHost.js`:
-
-```js
-// Spider triggers after 4 clicks — change the threshold here
-t >= 4 && !i && (a(!0), p(!0), setTimeout(() => a(!1), 3e3))
-
-// Spider stays visible for 3 seconds — adjust the timeout value
-setTimeout(() => a(!1), 3e3)
-```
-
-<Note>
-Edit SpookHost.js only if you need to adjust the interactive timing values. For personalizing text content, work in the HTML pages instead.
-</Note>
+The `components/SpookHost.js` component powers the audio toggle and horror-host presentation element that appears on every page. You do not need to edit this file to personalize the theme. All the content you need to update — your name, biography, project entries, contact details — lives in the HTML pages. SpookHost handles the ambient atmosphere; your job is to make sure the copy you write fits the theatrical tone it sets.
 
 ## Updating your biography in about.html
 
@@ -151,13 +135,14 @@ You do not need to force every sentence to be spooky, but you should avoid strip
 
 ## Color palette reference
 
-The theme's colors are defined as CSS custom properties in `assets/main.css` and as Tailwind utility classes throughout the component files. Search for these values before making any color changes:
+The theme's colors are defined in `assets/main.css`. Search for these hex values before making any color changes:
 
-| Color name | Hex value | Custom property | Primary use |
-|---|---|---|---|
-| Haunted Purple | `#2A1B3D` | `--color-purple` | Primary background |
-| Pumpkin Orange | `#FF7518` | `--color-orange` | Headings and accents |
-| Parchment | `#F4F1E8` | `--color-white` | Readable text surfaces |
-| Lawn Green | `#7CFC00` | `--color-green` | Bright accent details |
+| Color name | Hex value | Primary use |
+|---|---|---|
+| Haunted Purple | `#2A1B3D` | Primary background |
+| Pumpkin Orange | `#FF7518` | Headings and accents |
+| Parchment | `#F4F1E8` | Readable text surfaces |
+| Lawn Green | `#7CFC00` | Bright accent details |
+| White | `#FFFFFF` | High-contrast readable text |
 
 Use targeted edits when changing colors rather than rewriting the entire stylesheet. The layout and spacing behavior depends on rules that surround the color declarations.
