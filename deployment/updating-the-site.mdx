@@ -1,0 +1,79 @@
+---
+title: "Updating Your Welcome, Mortals Site After Launch"
+sidebarTitle: "Updating the Site"
+description: "How to edit and republish your Welcome, Mortals GitHub Pages site — updating files via the GitHub web interface and verifying the changes appear live."
+---
+
+Once your Welcome, Mortals site is live, keeping it current is straightforward: GitHub Pages monitors your publishing branch and automatically rebuilds the site whenever a new commit is pushed. You don't need to re-enable Pages or trigger a manual deploy — committing the change is the entire workflow.
+
+## How GitHub Pages handles updates
+
+GitHub Pages watches the branch and folder you selected during setup (typically `main` and `/(root)`). Every time a commit lands on that branch, GitHub queues a rebuild and pushes the result to your live URL. There is no separate "publish" button to press after the initial setup.
+
+<Note>
+  Rebuilds are automatic but not instant. After committing a change, allow at least a minute before checking the live URL. If the update isn't visible yet, wait another minute and try again.
+</Note>
+
+## Edit a file through the GitHub website
+
+The GitHub web interface lets you edit any text file directly in the browser without installing Git locally. This is the fastest way to fix a typo, update a project description, or swap out a contact link.
+
+<Steps>
+  <Step title="Open the repository">
+    Navigate to your Welcome, Mortals repository on GitHub. Make sure you're on the correct branch — the same branch configured as your Pages publishing source.
+  </Step>
+  <Step title="Open the file to edit">
+    Browse the file list or use the repository search to find the file you want to change. Common targets include `index.html` for homepage content, page-specific HTML files such as `projects.html` or `contact.html`, and `assets/main.css` for style changes.
+  </Step>
+  <Step title="Select the Edit this file button">
+    Click the pencil-shaped **Edit this file** button near the top-right corner of the file preview. The file opens in an inline editor.
+  </Step>
+  <Step title="Make the change">
+    Edit the content directly in the browser editor. For HTML files, locate the text or element you want to update and make your change. Keep surrounding tags and indentation intact to avoid breaking the page layout.
+  </Step>
+  <Step title="Commit the changes">
+    Scroll to the bottom of the editor page. Add a short commit message that describes what you changed — for example, `Update contact email on contact.html`. Select **Commit changes** to save directly to the branch.
+  </Step>
+  <Step title="Refresh the live site">
+    Wait about a minute for GitHub Pages to rebuild, then open your live URL. Use a hard refresh to bypass any cached version of the page.
+  </Step>
+</Steps>
+
+<Tip>
+  To force your browser to load the freshly rebuilt page rather than a locally cached copy, use a hard refresh: **Ctrl+Shift+R** on Windows and Linux, or **Cmd+Shift+R** on macOS. This bypasses the browser cache and pulls the current version directly from GitHub Pages.
+</Tip>
+
+## What happens automatically vs. what requires action
+
+Understanding which steps GitHub Pages handles on its own helps avoid confusion after committing.
+
+| Step | Who handles it |
+|---|---|
+| Rebuilding the site after a commit | GitHub Pages — automatic |
+| Pushing the rebuilt files to the live URL | GitHub Pages — automatic |
+| Waiting for the rebuild to finish | You — allow about a minute |
+| Clearing the browser cache to see the update | You — hard-refresh the browser |
+| Verifying the change looks correct on the live site | You — manual check recommended |
+
+## After updating: what to verify
+
+A quick check after each update catches problems before visitors encounter them. The Welcome, Mortals theme includes decorative elements and interactive components that can behave unexpectedly if surrounding markup is accidentally changed.
+
+After committing an update, confirm the following on the live site:
+
+- **Navigation** — click through each page link to confirm no broken paths were introduced
+- **Images** — scroll through updated pages to confirm images load correctly; GitHub Pages paths are case-sensitive, so a filename capitalization change will break an image reference
+- **Interactive elements** — confirm the custom cursor and spider interaction still behave as expected on the affected pages
+- **Mobile layout** — resize the browser or check on a phone to confirm spacing and layout are intact, especially after CSS edits
+
+<Warning>
+  GitHub Pages paths are case-sensitive. If you rename a file or change the capitalization of an image filename, update every reference to that file in your HTML to match exactly. A link to `Image.PNG` will not resolve if the file is saved as `image.png`.
+</Warning>
+
+## Content replacement checklist
+
+If you are making broad content updates — replacing placeholder text across multiple pages — work through the Theme-Specific Editing Checklist in the Customization section of the README. That checklist covers homepage content, biography, project entries, external profile links, downloadable files, and images in sequence, so nothing is left as default placeholder copy after your updates are complete.
+
+<Tip>
+  Edit one page at a time and commit after each file rather than batching many changes into one commit. Smaller commits make it easier to identify which change caused a problem if something looks wrong on the live site.
+</Tip>

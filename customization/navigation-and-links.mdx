@@ -1,0 +1,155 @@
+---
+title: "Editing Navigation and Links in Welcome, Mortals"
+sidebarTitle: "Navigation & Links"
+description: "How to update navigation items, internal page links, and external profile links in Welcome, Mortals — including case-sensitivity rules for GitHub Pages."
+---
+
+Navigation in Welcome, Mortals is handled by the `components/Layout.js` component, which wraps every page and renders the shared header, the slide-out nav menu, the audio toggle, and the animated decorative elements. Because Layout.js is shared across the whole site, any change to the navigation items takes effect everywhere at once — you only need to edit in one place.
+
+## How navigation is structured
+
+The navigation menu is defined as an array of objects inside `Layout.js`. Each object has a `path` and a `label`:
+
+```js
+const o = [
+  { path: "/",             label: "Home" },
+  { path: "/about",        label: "About" },
+  { path: "/projects",     label: "Projects" },
+  { path: "/skills",       label: "Skills" },
+  { path: "/work",         label: "Work" },
+  { path: "/case-studies", label: "Case Studies" },
+  { path: "/blog",         label: "Blog" },
+  { path: "/testimonials", label: "Testimonials" },
+  { path: "/contact",      label: "Contact" },
+];
+```
+
+The nav renders as a slide-out panel that appears when a visitor clicks the hamburger button in the fixed header. Clicking a nav link also plays the creak sound if audio is enabled.
+
+## Adding or removing nav items
+
+To add a new nav item, add a new object to the array in `Layout.js`:
+
+```js
+{ path: "/speaking", label: "Speaking" },
+```
+
+To remove a nav item, delete its object from the array. The menu will reflow automatically.
+
+<Warning>
+After editing the nav array, make sure the corresponding HTML file exists at the repository root with a filename that matches the path exactly. A nav item pointing to a file that does not exist will produce a broken link.
+</Warning>
+
+## Case sensitivity on GitHub Pages
+
+<Warning>
+**GitHub Pages paths are case-sensitive.** A file named `Projects.html` is not the same as `projects.html`. If your filename and your link do not match in case exactly, the link will work locally but return a 404 on the published site.
+
+Always use lowercase filenames for all HTML pages, and make sure every link `href` matches the filename exactly — including the `.html` extension and capitalization.
+</Warning>
+
+This applies to:
+
+- Internal page links (`href="projects.html"`)
+- Image paths (`src="images/screenshots/preview.PNG"`)
+- Stylesheet and script references (`href="./assets/main.css"`)
+- Any other file path in the repository
+
+The screenshot files in this theme use uppercase `.PNG` extensions. Do not change the capitalization of existing paths — they must match the uploaded filenames exactly.
+
+## Linking between pages using relative paths
+
+All internal links in Welcome, Mortals use relative paths from the repository root. Because every HTML file sits at the root level (not inside subfolders), links between pages are simple and flat:
+
+```html
+<!-- From any page to the About page -->
+<a href="about.html">About</a>
+
+<!-- From any page to Projects -->
+<a href="projects.html">Projects</a>
+
+<!-- From any page to Contact -->
+<a href="contact.html">Contact</a>
+```
+
+### Linking to the homepage
+
+Always use `index.html` for the homepage link:
+
+```html
+<a href="index.html">Home</a>
+```
+
+<Warning>
+Do not rename `index.html` to `home.html` or any other name. GitHub Pages requires the homepage to be named exactly `index.html`. A separate `home.html` file is not needed and will not be served as the entry point.
+</Warning>
+
+## Linking to external profiles
+
+External links — GitHub, LinkedIn, résumé downloads, published articles — go in `contact.html` and wherever else they appear in the portfolio pages.
+
+Use `target="_blank"` and `rel="noopener"` for external links to open them in a new tab safely:
+
+```html
+<!-- GitHub profile -->
+<a href="https://github.com/your-username" target="_blank" rel="noopener">
+  GitHub
+</a>
+
+<!-- LinkedIn profile -->
+<a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">
+  LinkedIn
+</a>
+
+<!-- Résumé download -->
+<a href="images/your-resume.pdf" download>
+  Download Résumé
+</a>
+```
+
+Replace every placeholder URL with your real profile link before publishing. An unupdated GitHub link pointing to the default placeholder profile is one of the most common issues on customized portfolios.
+
+## Testing navigation after every edit
+
+Test every navigation link after editing the theme, including:
+
+- All links in the Layout.js nav array
+- Any in-page links within portfolio content (project links, article links)
+- The résumé download link
+- External profile links (GitHub, LinkedIn)
+- Image paths (confirm images load correctly)
+
+<Tip>
+The fastest way to confirm links on GitHub Pages is to open the live site in an incognito or private browser window after the latest commit has published. This avoids cached versions of earlier pages that might hide broken links.
+</Tip>
+
+Test on both desktop and mobile widths. The nav panel is a fixed overlay that behaves differently at smaller screen sizes, and decorative spacing changes can shift layout in ways that reveal link problems more easily.
+
+## What not to do
+
+<CardGroup cols={2}>
+  <Card title="Don't rename index.html" icon="triangle-exclamation">
+    `index.html` is the GitHub Pages entry file. Renaming it breaks the published site. It must remain at the repository root with that exact name.
+  </Card>
+  <Card title="Don't create home.html" icon="triangle-exclamation">
+    A separate `home.html` file is not used by this theme and is not required by GitHub Pages. The homepage is always `index.html`.
+  </Card>
+  <Card title="Don't use absolute paths for internal links" icon="triangle-exclamation">
+    Internal links should use relative paths like `href="projects.html"`, not absolute paths like `href="/projects.html"`. Absolute paths can break when the site is hosted at a project URL subdirectory.
+  </Card>
+  <Card title="Don't change capitalization of existing filenames" icon="triangle-exclamation">
+    The screenshot images use `.PNG` (uppercase). Changing file extensions or filenames without updating every matching path will break image loading on the live site.
+  </Card>
+</CardGroup>
+
+## Navigation and the .nojekyll file
+
+The `.nojekyll` file at the repository root tells GitHub Pages to publish the files directly without running Jekyll processing. This is what allows the `components/` folder, `assets/` folder, and all relative paths to work correctly. Do not delete it, rename it, or add a file extension.
+
+```text
+.nojekyll   ✅ correct — empty file, no extension
+nojekyll    ❌ incorrect — missing the leading dot
+.nojekyll.txt ❌ incorrect — has a file extension
+```
+
+If `.nojekyll` is missing, GitHub Pages may process the files as a Jekyll site and fail to serve the JavaScript components and stylesheets correctly. Navigation will appear to load but the page content may not render.

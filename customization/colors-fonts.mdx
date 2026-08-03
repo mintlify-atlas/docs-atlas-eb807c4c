@@ -1,0 +1,119 @@
+---
+title: "Customizing Colors and Fonts in Welcome, Mortals"
+sidebarTitle: "Colors & Fonts"
+description: "How to safely modify the Welcome, Mortals color palette and typography by editing assets/main.css — with guidance on preserving contrast, layout, and the spooky aesthetic."
+---
+
+The entire visual identity of Welcome, Mortals lives in `assets/main.css`. The dark purple backdrop, Pumpkin Orange headings, Parchment content surfaces, and Lawn Green accents are all defined there, and the documented palette is the right starting point for any color change. Before touching a single value, search for the hex codes listed below — the stylesheet uses both CSS custom properties and Tailwind-generated utility classes, so knowing where each color appears prevents broken patches.
+
+## Color Palette
+
+The five palette colors carry the full spooky personality of the theme. Use them as your reference before making any changes.
+
+| Color Name | Hex | Primary Use |
+|---|---|---|
+| Haunted Purple | `#2A1B3D` | Primary page background |
+| Pumpkin Orange | `#FF7518` | Headings and Halloween accents |
+| Parchment | `#F4F1E8` | Readable content surfaces and body text |
+| Lawn Green | `#7CFC00` | Bright accent details and hover states |
+| White | `#FFFFFF` | High-contrast readable text |
+
+The stylesheet also declares these values as CSS custom properties inside `:root`, so they can be referenced or overridden from a separate block:
+
+```css
+:root {
+  --color-purple: #2A1B3D;
+  --color-orange: #FF7518;
+  --color-white:  #F4F1E8;
+  --color-green:  #7CFC00;
+}
+```
+
+## How to Find and Change a Color
+
+<Steps>
+  <Step title="Open assets/main.css in your editor">
+    All layout, color, and typography rules live in this single file. Do not edit the files inside `components/` to change colors — those components inherit their visual treatment from the stylesheet.
+  </Step>
+  <Step title="Search for the hex value you want to change">
+    Use your editor's find tool to search for the exact hex code, for example `#FF7518`. The stylesheet references each palette color in multiple places — utility classes, hover states, focus rings, and the `:root` custom property block. Review every result before changing any of them.
+  </Step>
+  <Step title="Make one targeted replacement at a time">
+    Change the value in the `:root` block first if a custom property exists for it. This updates every `var(--color-orange)` reference in one step. For utility-class occurrences that reference the raw hex directly, update those individually.
+  </Step>
+  <Step title="Check contrast after each change">
+    Save the file, reload the site in a browser, and verify that text remains readable on all background combinations. Pay special attention to orange and green text on dark purple.
+  </Step>
+</Steps>
+
+<Warning>
+  Do not rewrite or reorganize the entire stylesheet. `assets/main.css` is a compiled Tailwind output combined with custom theme rules. Wholesale replacement will break spacing, layout, interactive states, and responsive behavior across all eleven pages. Work surgically — find the specific declaration you need to change and update only that value.
+</Warning>
+
+## Overriding a Color with a Custom Property
+
+The cleanest way to experiment with a color swap is to append an override block to the bottom of `assets/main.css` rather than editing values scattered through the file. The `:root` custom properties are already declared in the stylesheet — adding a second `:root` block at the bottom takes precedence:
+
+```css
+/* Custom palette override — add at the very end of assets/main.css */
+:root {
+  --color-orange: #E8630A; /* Shift Pumpkin Orange slightly darker */
+}
+```
+
+This approach keeps the original declarations intact so you can revert by deleting the override block.
+
+<Tip>
+  If you want a different seasonal feel — cooler blues for winter, warm crimson for a different Halloween variation — create a copy of `assets/main.css` and rename it (for example, `assets/main-winter.css`). Keep the original file unchanged. Swap the `<link>` reference in each HTML file to test the alternate palette. This preserves the original layout and lets you flip between versions cleanly.
+</Tip>
+
+## Orange and Green Accents: Emphasis Only
+
+Pumpkin Orange (`#FF7518`) and Lawn Green (`#7CFC00`) are high-saturation colors that create strong contrast against the Haunted Purple background — which is exactly what makes them effective for headings, labels, and interactive callouts. That same intensity makes them fatiguing when used for long passages of body text.
+
+<Note>
+  Keep orange and green as **emphasis colors**, not body-text colors. Use Parchment (`#F4F1E8`) or White (`#FFFFFF`) for readable paragraph text. Before publishing any customized version, run a contrast check on every orange-or-green-on-dark combination you have used.
+</Note>
+
+The `prefers-reduced-motion` rule is already present in `assets/main.css` and collapses animations for visitors who have that preference enabled. Keep this rule in place when editing the stylesheet — it is part of the theme's accessibility baseline alongside color contrast.
+
+## Fonts
+
+Welcome, Mortals loads two typefaces from Google Fonts via an `@import` at the top of `assets/main.css`:
+
+- **Fraunces** — a variable serif used for headings (`h1` through `h6`). It carries the theatrical, storybook quality of the theme.
+- **Inter** — a variable sans-serif used for body text and UI elements.
+
+The stylesheet assigns these through two utility classes:
+
+```css
+/* Heading elements */
+h1, h2, h3, h4, h5, h6 {
+  font-family: Fraunces, serif;
+}
+
+/* Body and general text */
+body {
+  font-family: Inter, sans-serif;
+}
+```
+
+To change a typeface, update the `@import` URL at the top of `assets/main.css` to include the new font, then replace the `font-family` value in the relevant declaration. Search for `font-family` in the stylesheet to find every place a typeface is explicitly set before making a substitution — there are additional occurrences inside `.font-heading` and `.font-body` utility classes.
+
+## Preserving Spacing and Layout
+
+The spacing values in `assets/main.css` are tied to Tailwind's compiled utility classes. Changing a `padding`, `margin`, `gap`, or `line-height` value in one place does not update every component that uses the same spacing scale — the values are inlined throughout the file rather than driven by a single variable. To preserve layout stability:
+
+- Change only `color`, `font-family`, and `font-size` values unless you are intentionally redesigning a section.
+- Do not delete rules that look unused — some apply only at specific viewport widths inside `@media` blocks lower in the file.
+- After any edit, test the homepage and at least two additional pages at both desktop and mobile widths to confirm nothing has shifted.
+
+<Accordion title="Checklist: Before Publishing a Restyled Version">
+  - Searched for every occurrence of the original hex values before replacing them
+  - Confirmed body text uses Parchment or White, not orange or green
+  - Ran a contrast check on all custom orange and green accent uses
+  - Tested on both desktop and a narrow mobile viewport
+  - Verified the `prefers-reduced-motion` block is still present in the stylesheet
+  - Confirmed heading font and body font still load correctly (check browser network tab)
+  - Reviewed all eleven pages to confirm layout has not shifted
+</Accordion>

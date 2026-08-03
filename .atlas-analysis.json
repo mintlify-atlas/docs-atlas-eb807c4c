@@ -1,0 +1,105 @@
+{
+  "projectType": "frontend",
+  "projectName": "Welcome, Mortals",
+  "projectDescription": "A spooky, playful static GitHub Pages portfolio theme inspired by haunted-house signage, campy horror hosts, and old-web Halloween energy — complete with custom cursors, a surprise spider interaction, and a dark purple-and-pumpkin-orange palette.",
+  "theme": "willow",
+  "primaryColor": "#FF7518",
+  "lightColor": "#F4F1E8",
+  "darkColor": "#2A1B3D",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Overview",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "file-structure"
+            ]
+          },
+          {
+            "group": "Pages & Components",
+            "pages": [
+              "pages/overview",
+              "pages/interactive-components"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Customization",
+        "groups": [
+          {
+            "group": "Content",
+            "pages": [
+              "customization/personal-branding",
+              "customization/pages-content",
+              "customization/navigation-and-links"
+            ]
+          },
+          {
+            "group": "Styling",
+            "pages": [
+              "customization/colors-fonts",
+              "customization/images-and-assets"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Deployment",
+        "groups": [
+          {
+            "group": "GitHub Pages",
+            "pages": [
+              "deployment/github-pages",
+              "deployment/troubleshooting"
+            ]
+          },
+          {
+            "group": "Maintenance",
+            "pages": [
+              "deployment/updating-the-site",
+              "deployment/accessibility-and-browsers",
+              "deployment/reporting-issues"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Dark haunted-house aesthetic with Haunted Purple background and Pumpkin Orange accents",
+    "Custom themed cursor treatment via CustomCursor.js component",
+    "Surprise spider-scare interaction via SpiderScare.js component",
+    "Horror-host presenter element via SpookHost.js component",
+    "11 ready-to-use portfolio HTML pages (home, about, projects, work, skills, articles, writing, case studies, testimonials, contact, placeholders)",
+    "Component-based architecture with shared Layout.js for consistent navigation across all pages",
+    "Zero-config GitHub Pages deployment — just upload and enable Pages",
+    "Relative file paths for correct rendering at GitHub Pages project URLs",
+    ".nojekyll file included for direct static-file publishing (no Jekyll processing)",
+    "Responsive layout tested across Chrome, Firefox, Safari, and Edge"
+  ],
+  "publicApiSurface": [
+    "index.html — homepage and GitHub Pages entry point",
+    "about.html — biography and background page",
+    "projects.html — featured project portfolio",
+    "work.html — professional experience and work history",
+    "skills.html — skills, technologies, and capabilities",
+    "articles.html — article index",
+    "writing.html — writing archive and long-form content",
+    "casestudies.html — detailed project and technical breakdowns",
+    "testimonials.html — testimonials and feedback",
+    "contact.html — contact details and communication links",
+    "placeholders.html — placeholder content for future additions",
+    "assets/main.css — primary stylesheet (colors, typography, layout, effects)",
+    "assets/main.js — primary site script",
+    "components/CustomCursor.js — themed cursor behavior",
+    "components/Layout.js — shared page layout and navigation framing",
+    "components/SpiderScare.js — surprise spider interaction",
+    "components/SpookHost.js — horror-host presentation element",
+    ".nojekyll — disables Jekyll processing on GitHub Pages"
+  ]
+}

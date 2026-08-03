@@ -1,47 +1,202 @@
 ---
-title: "Quickstart"
-description: "Begin with a guide on the fastest path to a successful outcome"
+title: "Get Started with Welcome, Mortals in Minutes"
+sidebarTitle: "Quickstart"
+description: "Upload the Welcome, Mortals theme files, enable GitHub Pages, and go live with a haunted-house portfolio in under ten minutes."
 ---
 
-Describe how someone begins using your product. What is the first thing they need to do? Are there any prerequisites?
+Getting Welcome, Mortals live on GitHub Pages takes fewer than ten minutes if you have a GitHub account and your content ready. There is no build step, no package manager, and no configuration file to write. You download the files, add your own words and links, push everything to a repository, flip one switch in GitHub Settings, and your haunted portfolio is published at a public URL.
 
-A quickstart should take someone from zero to using your product. They'll get a quick win and a sense of what they can accomplish.
+<Note>
+  The `.nojekyll` file must stay at the root of your repository alongside `index.html`. It tells GitHub Pages to publish the files directly instead of running them through Jekyll. Do not rename it, do not add an extension, and do not delete it. It is supposed to be completely empty — that is intentional.
+</Note>
 
-## Prerequisites
-
-Before you begin, you must have:
-
-- Requirement one (for example, Node.js 18+, a free account, an API key)
-- Requirement two (for example, a compatible device, a compatible browser, a compatible operating system)
-
-## Get started
+## Steps
 
 <Steps>
-  <Step title="Install">
-    Describe how to install your product or sign up.
 
-    ```bash
-    npm install your-package
-    ```
-  </Step>
-  <Step title="Configure">
-    Describe any setup or configuration needed before first use.
+### Get the theme files
 
-    ```bash
-    your-cli init
-    ```
-  </Step>
-  <Step title="Run it">
-    Show the first thing a user does to see it working.
+Go to the source repository on GitHub:
 
-    ```bash
-    your-cli start
-    ```
-  </Step>
-</Steps>
+```
+https://github.com/apursley2012/welcome-mortals
+```
+
+You have two options:
+
+<Tabs>
+  <Tab title="Fork the repository">
+    Click **Fork** at the top right of the repository page. This creates your own copy of the repository under your GitHub account. You can rename the fork from the repository **Settings** page after forking.
+
+    Forking is the fastest path if you want to stay connected to the upstream source for future updates.
+  </Tab>
+  <Tab title="Download a ZIP">
+    Click **Code → Download ZIP** on the repository page. Extract the ZIP file on your computer.
+
+    You will end up with a folder called `welcome-mortals-github-pages-theme` (or similar). The files you need to upload are **inside** that folder — not the folder itself.
+  </Tab>
+</Tabs>
+
+### Verify the folder structure before uploading
+
+Before touching any content, confirm that the theme files are arranged correctly. The key requirement is that `index.html` sits at the root level — not nested inside a subfolder.
+
+**Correct structure:**
+
+```text
+(your repo root)
+├── .nojekyll
+├── index.html
+├── about.html
+├── assets/
+├── components/
+└── images/
+```
+
+**Incorrect structure (do not do this):**
+
+```text
+(your repo root)
+└── welcome-mortals-github-pages-theme/
+    ├── index.html
+    ├── assets/
+    └── ...
+```
+
+If you downloaded a ZIP, open the extracted folder and confirm you are looking at `index.html` directly — not at a folder that contains `index.html`. When you upload files to GitHub, drag the **contents** of the folder, not the folder itself.
+
+### Replace the placeholder content
+
+Open `index.html` in a text editor and update the portfolio-owner information before publishing. At minimum, replace:
+
+- The displayed name
+- The professional headline
+- The homepage introduction text
+
+You do not need to edit every page before your first publish. Start with `index.html` so the homepage reflects you, then work through the remaining pages at your own pace:
+
+| File                | What to update                                      |
+|---------------------|-----------------------------------------------------|
+| `about.html`        | Biography, background, and personal story           |
+| `projects.html`     | Project names, descriptions, links, screenshots     |
+| `work.html`         | Job titles, employers, dates, responsibilities      |
+| `skills.html`       | Languages, tools, technologies, and capabilities    |
+| `contact.html`      | Email address, GitHub link, LinkedIn, résumé link   |
+| `casestudies.html`  | Detailed write-ups of selected projects             |
+| `articles.html`     | Links to published articles or posts                |
+| `writing.html`      | Writing samples, essays, or long-form content       |
+| `testimonials.html` | Quotes and feedback from collaborators or clients   |
 
 <Tip>
-  Give people a way to get help. This could be a link to a support page, a chat with a customer support agent, or a forum for your product.
-
-  Example: Need help? Reach out to us at [support@yourcompany.com](mailto:support@yourcompany.com).
+  Use `placeholders.html` to park content you plan to add later. Leave the pages you have not filled in yet linked in the navigation — visitors will see a placeholder rather than a broken link.
 </Tip>
+
+### Create or open your GitHub repository and upload the files
+
+If you forked the repository in Step 1, your files are already in GitHub. Skip to Step 5.
+
+If you downloaded a ZIP, follow these steps to upload through the GitHub website:
+
+1. Go to [github.com](https://github.com) and create a new repository, or open an existing one.
+2. Click **Add file** near the top of the file list.
+3. Click **Upload files**.
+4. Drag the extracted theme files and folders into the upload area. Upload the **contents** of the folder — `index.html`, `about.html`, `.nojekyll`, `assets/`, `components/`, `images/`, and the remaining HTML files.
+5. Confirm that `index.html` appears at the top level of the repository file list after uploading.
+6. Confirm that `.nojekyll`, `assets/`, `components/`, and `images/` were all included.
+7. Add a commit message such as `Add Welcome, Mortals theme files`.
+8. Click **Commit changes**.
+
+<Warning>
+  GitHub Pages paths are case-sensitive. If your image is saved as `portrait.PNG` but your HTML references `portrait.png`, it will load on your local machine (which may be case-insensitive) but will break on the live site. Match filename capitalization exactly everywhere — this applies to image files, HTML filenames in navigation links, and the `.PNG` extension used in the screenshots folder.
+</Warning>
+
+### Enable GitHub Pages
+
+1. Open the repository on GitHub.
+2. Click **Settings** in the top navigation bar.
+3. Click **Pages** in the left sidebar.
+4. Under **Build and deployment**, set the source to **Deploy from a branch**.
+5. Set the branch and folder:
+
+   ```
+   Branch: main
+   Folder: / (root)
+   ```
+
+6. Click **Save**.
+
+GitHub will begin publishing your site. This usually takes between 30 seconds and a few minutes on the first deploy.
+
+### Confirm your published URL
+
+Your live GitHub Pages URL follows this pattern:
+
+```
+https://<your-username>.github.io/<your-repo-name>/
+```
+
+For example, if your GitHub username is `alexmorgan` and your repository is named `my-portfolio`, your URL is:
+
+```
+https://alexmorgan.github.io/my-portfolio/
+```
+
+Open the URL in a browser tab. If the page is not yet available, wait one to two minutes and refresh — GitHub Pages can take a moment to finish publishing after the first deployment.
+
+### Test navigation, the cursor, the spider, and images
+
+Once the site loads, run through this checklist to confirm everything is working as expected:
+
+- **Navigation links** — click every page link in the menu and confirm each page loads correctly
+- **Custom cursor** — move the mouse around the page and confirm the ghost cursor follows; hover over a navigation link and confirm the cursor expression changes
+- **Spider scare** — click around the page four times and confirm the spider drops from the top of the viewport; it appears at a random horizontal position each time
+- **Images** — if you have added any images, confirm they load on both desktop and mobile widths
+- **Mobile layout** — resize the browser window or test on a phone to confirm the layout adapts correctly
+
+<Tip>
+  If the custom cursor or spider do not appear, check that your operating system or browser has not enabled a reduced-motion preference. Both components are suppressed automatically when `prefers-reduced-motion: reduce` is detected.
+</Tip>
+
+</Steps>
+
+## Updating the Site After Publishing
+
+Any changes committed to the `main` branch are republished automatically. You do not need to re-enable Pages or reconfigure anything. To edit a file directly on GitHub:
+
+1. Open the repository.
+2. Click the file you want to edit.
+3. Click the pencil-shaped **Edit this file** button.
+4. Make your change.
+5. Click **Commit changes**.
+6. Wait a moment, then refresh your live URL.
+
+## Common Problems
+
+<Accordion title="The site shows a 404 page">
+  Check that:
+  - GitHub Pages is enabled under **Settings → Pages**
+  - The source is set to `main` and `/ (root)`
+  - `index.html` is at the root of the repository, not inside a subfolder
+  - The repository name in the URL matches exactly
+</Accordion>
+
+<Accordion title="The site is blank or missing all styling">
+  Check that:
+  - The `assets/` folder was uploaded and contains `main.css`, `main.js`, `index.js`, `jsx-runtime.js`, and `proxy.js`
+  - The `components/` folder was uploaded and contains all four `.js` files
+  - No file paths were changed after uploading
+</Accordion>
+
+<Accordion title="Images do not load">
+  Check that:
+  - The `images/` folder was uploaded in full
+  - Image filenames and paths in your HTML match exactly, including capitalization
+  - The `.PNG` extension capitalization has not been changed (the screenshots use uppercase `.PNG`)
+</Accordion>
+
+<Accordion title="Changes do not appear after committing">
+  GitHub Pages can take up to a minute or two to republish after a commit. Try:
+  - Hard-refreshing the page (`Ctrl+Shift+R` on Windows/Linux, `Cmd+Shift+R` on macOS)
+  - Confirming the commit was made to the `main` branch, not a different branch
+  - Checking the **Actions** tab in your repository to see if the Pages build is still in progress
+</Accordion>
